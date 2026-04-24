@@ -1,6 +1,34 @@
-import React from 'react'
+import React from 'react';
 
 const Forums = () => {
+    // Array of blog data - clean and easy to maintain
+    const blogPosts = [
+        {
+            id: 1,
+            title: "Clean up your resume",
+            comments: "20 comments",
+            image: "/photo/post1.png" // Using the public folder path
+        },
+        {
+            id: 2,
+            title: "React v19 Features", // Updated to a more recent version context
+            comments: "15 comments",
+            image: "/photo/post2.png"
+        },
+        {
+            id: 3,
+            title: "MERN Stack vs Next.js",
+            comments: "42 comments",
+            image: "/photo/post3.png"
+        },
+        {
+            id: 4,
+            title: "Mastering PostgreSQL", // Tech-focused instead of dragon training
+            comments: "18 comments",
+            image: "/photo/post4.png"
+        }
+    ];
+
     return (
         <div className="md:display md:flex flex-col p-4 rounded-xl bg-base-100 shadow-md">
             <div className="flex gap-2 justify-between w-full items-center mb-3">
@@ -8,84 +36,34 @@ const Forums = () => {
                     <span className="material-symbols-outlined text-primary">
                         forum
                     </span>
-
                     <div className="font-bold">Recent Blogs</div>
                 </div>
-                <div className="link link-primary link-hover">View All</div>
+                <div className="link link-primary link-hover cursor-pointer">View All</div>
             </div>
-            <div className="md:flex hidden md:display flex-col  gap-2">
-
-                <div className="flex gap-2 shadow-md p-2">
-                    <div>
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgD14vQ6I-UBiHTcwxZYnpSfLFJ2fclwS2A&s"
-                            alt=""
-                            className="w-[45px] rounded-full"
-                        />
-                    </div>
-                    <div className="flex flex-row justify-between items-center w-full flex-wrap">
-                        <div className='flex flex-col'>
-                            <span className="name font-semibold">Clean up your resume</span>
-                            <span className="time text-[12px]">20 comments</span>
+            
+            <div className="md:flex hidden md:display flex-col gap-2">
+                {/* Mapping over the blogPosts array */}
+                {blogPosts.map((post) => (
+                    <div key={post.id} className="flex gap-2 shadow-sm p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div>
+                            <img
+                                src={post.image}
+                                alt={post.title}
+                                className="w-[45px] h-[45px] object-cover rounded-full"
+                            />
                         </div>
-                        <span className='link link-secondary link-hover text-sm p-2'>View</span>
-                    </div>
-                </div>
-
-                <div className="flex gap-2 shadow-md p-2">
-                    <div>
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgD14vQ6I-UBiHTcwxZYnpSfLFJ2fclwS2A&s"
-                            alt=""
-                            className="w-[45px] rounded-full"
-                        />
-                    </div>
-                    <div className="flex flex-row justify-between items-center w-full flex-wrap">
-                        <div className='flex flex-col'>
-                            <span className="name font-semibold">React v20.5</span>
-                            <span className="time text-[12px]">5 comments</span>
+                        <div className="flex flex-row justify-between items-center w-full flex-wrap">
+                            <div className='flex flex-col'>
+                                <span className="name font-semibold text-sm">{post.title}</span>
+                                <span className="time text-[12px] text-gray-500">{post.comments}</span>
+                            </div>
+                            <span className='link link-secondary link-hover text-sm p-2 cursor-pointer'>View</span>
                         </div>
-                        <span className='link link-secondary link-hover text-sm p-2'>View</span>
                     </div>
-                </div>
-
-                <div className="flex gap-2 shadow-md p-2">
-                    <div>
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgD14vQ6I-UBiHTcwxZYnpSfLFJ2fclwS2A&s"
-                            alt=""
-                            className="w-[45px] rounded-full"
-                        />
-                    </div>
-                    <div className="flex flex-row justify-between items-center w-full flex-wrap">
-                        <div className='flex flex-col'>
-                            <span className="name font-semibold">MERN Stack</span>
-                            <span className="time text-[12px]">15 comments</span>
-                        </div>
-                        <span className='link link-secondary link-hover text-sm p-2'>View</span>
-                    </div>
-                </div>
-
-                <div className="flex gap-2 shadow-md p-2">
-                    <div>
-                        <img
-                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgD14vQ6I-UBiHTcwxZYnpSfLFJ2fclwS2A&s"
-                            alt=""
-                            className="w-[45px] rounded-full"
-                        />
-                    </div>
-                    <div className="flex flex-row justify-between items-center w-full flex-wrap">
-                        <div className='flex flex-col'>
-                            <span className="name font-semibold">How to train a dragon</span>
-                            <span className="time text-[12px]">33 comments</span>
-                        </div>
-                        <span className='link link-secondary link-hover text-sm p-2'>View</span>
-                    </div>
-                </div>
-
+                ))}
             </div>
         </div>
     )
 }
 
-export default Forums
+export default Forums;

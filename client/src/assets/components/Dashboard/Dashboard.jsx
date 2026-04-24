@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react"; 
 import Activity from "./Activity";
 import Events from "./Events";
 import UserInfo from "./UserInfo";
@@ -9,7 +9,7 @@ import MutualPeople from './MutualPeople';
 import useAuth from "../../../auth/useAuth";
 import { axiosPrivate } from "../../../api/axios";
 
-const POST_URL = '/api/posts'
+const POST_URL = '/api/posts';
 
 const Dashboard = () => {
   const { auth, setAuth } = useAuth();
@@ -35,22 +35,25 @@ const Dashboard = () => {
       (posts.length <= 0) && setCurrentPage(1);
       setTotalPages(response.data.totalPages);
     } catch (err) {
-      console.log(err);
+      console.error("Error fetching posts:", err); 
     } finally {
       setLoading(false);
     }
   };
 
-  
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  })
+ 
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }, []); 
 
   return (
     <div className="flex flex-col h-auto">
-      {/* main container */}
-      <div className="md:grid w-[95%] h-auto md:grid-cols-4 gap-3 mx-auto">
+    
+      <div className="md:grid w-[95%] h-auto md:grid-cols-4 gap-3 mx-auto mt-4"> 
+        
         {/* first column */}
         <div className="col-span-1 ">
           <div className="md:flex md:flex-col md:gap-3 rounded-lg hidden">
@@ -67,7 +70,6 @@ const Dashboard = () => {
 
         {/* second column */}
         <div className="md:col-span-2 flex flex-col gap-6 sm:w-full">
-
           {/* welcome banner */}
           <WelcomeBanner />
 
@@ -96,10 +98,7 @@ const Dashboard = () => {
 
           {/* Events */}
           <Events />
-
         </div>
-
-
 
       </div>
     </div>

@@ -144,8 +144,8 @@ const NavBar = ({ avatar, username, notifications }) => {
                     </ul>
                 </div>
 
-                {/* DevConnect Link */}
-                <Link to='/' className="btn btn-ghost text-xl rounded-lg">DevConnect</Link>
+                {/* DevBridge Link */}
+                <Link to='/' className="btn btn-ghost text-xl rounded-lg">DevBridge</Link>
             </div>
 
             {/* Desktop Nav */}

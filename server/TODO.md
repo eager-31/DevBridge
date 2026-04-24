@@ -1,6 +1,6 @@
-# 🛠️ DevConnect Backend - TODO Checklist
+# 🛠️ DevBridge Backend - TODO Checklist
 
-This file tracks the backend development of DevConnect, with user-focused features and milestones. Each item represents a real use case or persona scenario we aim to support.
+This file tracks the backend development of DevBridge, with user-focused features and milestones. Each item represents a real use case or persona scenario we aim to support.
 
 ---
 
