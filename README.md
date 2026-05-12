@@ -39,12 +39,114 @@ The goal of DevBridge is to create a space where developers can network, collabo
 ### Authentication
 - JWT (JSON Web Token)
 
-### Deployment
-- Frontend: Vercel
-- Backend: Render / Railway
-- Database: MongoDB Atlas
+## Deployment
+
+DevBridge is containerized using Docker and Docker Compose for consistent and scalable deployment.
+
+### Dockerized Architecture
+
+- Frontend runs inside a Docker container using React + Vite
+- Backend runs inside a separate Docker container using Node.js + Express
+- MongoDB Atlas is used as the cloud database
+- Docker Compose is used to orchestrate multi-container services
 
 ---
+
+## Run Locally with Docker
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yourgithubprofile/DevBridge.git
+cd DevBridge
+```
+
+---
+
+### Create Environment Variables
+
+Create a `.env` file inside the `server` folder:
+
+```env
+MONGO_URI=your_mongodb_atlas_url
+JWT_SECRET=your_secret_key
+PORT=5000
+```
+
+---
+
+## Build and Run Containers
+
+```bash
+docker compose up --build
+```
+
+---
+
+## Access the Application
+
+Frontend:
+
+```txt
+http://localhost:5173
+```
+
+Backend:
+
+```txt
+http://localhost:5000
+```
+
+---
+
+## Stop Containers
+
+```bash
+docker compose down
+```
+
+---
+
+## Production Deployment
+
+### Frontend Deployment
+
+- Docker + Nginx
+
+### Backend Deployment
+
+- Docker VPS Deployment
+
+### Database
+- MongoDB Atlas
+
+---
+
+## Docker Features Used
+
+- Multi-container architecture
+- Docker Compose orchestration
+- Environment variable management
+- Isolated development environment
+- Production-ready containerization
+
+---
+
+## Future Improvements
+
+### Frontend Deployment
+- Vercel
+- Netlify
+
+### Backend Deployment
+-  Render
+- Railway
+
+- CI/CD with GitHub Actions
+- Kubernetes deployment
+- Nginx reverse proxy
+- Multi-stage Docker builds
+- Redis caching
 
 ## Project Objective
 
